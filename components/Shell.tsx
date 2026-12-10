@@ -17,6 +17,9 @@ import type { RideTarget } from "./map/Journey";
 
 const MapCanvas = dynamic(() => import("./map/MapCanvas"), { ssr: false });
 
+// Next 16.5's link prefetching hangs navigation in a static export, so it's off for the GitHub Pages build
+const PREFETCH = !process.env.NEXT_PUBLIC_BASE_PATH;
+
 const NAV = [
   { href: "/", label: "Ask", icon: I.Chat },
   { href: "/explore", label: "Explore", icon: I.Compass },
@@ -169,7 +172,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <Link
                 key={n.href}
                 href={n.href}
-                prefetch
+                prefetch={PREFETCH}
                 aria-current={i === navIndex ? "page" : undefined}
                 className={`relative z-[1] grid h-[52px] w-[64px] place-items-center content-center gap-0.5 rounded-[26px] text-[10px] font-medium transition-colors sm:w-[72px] ${
                   i === navIndex ? "text-ink" : "text-ink/75 hover:text-ink"
@@ -201,7 +204,7 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
   const { theme, toggle } = useTheme();
   return (
     <header className="sticky top-0 z-20 flex h-[60px] items-center justify-between bg-gradient-to-b from-bg from-70% to-transparent px-5 pt-1.5">
-      <Link href="/" className="flex items-center gap-2.5" aria-label="Wander home">
+      <Link href="/" prefetch={PREFETCH} className="flex items-center gap-2.5" aria-label="Wander home">
         <I.Logo size={24} />
         <strong className="text-[22px] font-medium tracking-[-0.02em]">Wander</strong>
       </Link>
