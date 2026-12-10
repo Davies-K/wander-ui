@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "build:pages": "PAGES_BASE_PATH=/wander-ui next build",
+    "deploy": "npm run build:pages && npx --yes gh-pages@6 -d out --dotfiles"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
