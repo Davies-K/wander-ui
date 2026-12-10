@@ -449,7 +449,7 @@ export default function Journey({
       <div className="animate-rise absolute bottom-6 left-1/2 z-10 flex w-[min(600px,calc(100%-32px))] -translate-x-1/2 overflow-hidden rounded-3xl bg-[rgba(22,24,30,0.88)] text-white shadow-[0_18px_50px_rgba(0,0,0,0.4)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 lg:left-[calc(50%+210px)]">
         <div className="relative w-[calc(100%/3.5)] shrink-0 overflow-hidden">
           <img
-            src="/ride/tram-head.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH}/ride/tram-head.png`}
             alt=""
             className="absolute inset-0 h-full w-full object-cover object-[62%_55%]"
           />

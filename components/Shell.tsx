@@ -224,7 +224,7 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
           onClick={() => say("Accounts are switched off in this demo")}
           className="avatar group grid size-10 place-items-center overflow-hidden rounded-full bg-[#dff4fa] ring-1 ring-black/5 transition-transform duration-200 active:scale-95"
         >
-          <img src="/avatar/memoji.png" alt="" width={34} height={34} className="avatar-head size-[34px]" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH}/avatar/memoji.png`} alt="" width={34} height={34} className="avatar-head size-[34px]" />
         </button>
       </div>
     </header>
