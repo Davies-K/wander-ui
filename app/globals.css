@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* `light:` variant for the few places that need a hand-picked light colour (e.g. tag tones) */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Tokens measured from the reference UI (oklch greys) */
+@theme {
+  --color-bg: oklch(0.19 0 0);
+  --color-surface: oklch(0.215 0 0);
+  --color-card: oklch(0.26 0 0);
+  --color-raised: oklch(0.24 0 0);
+  --color-line: oklch(0.29 0 0);
+  --color-line-strong: oklch(0.4 0 0);
+  --color-ink: oklch(0.96 0 0);
+  --color-ink-2: oklch(0.91 0 0);
+  --color-soft: oklch(0.77 0 0);
+  --color-muted: oklch(0.64 0 0);
+  --color-verified: rgb(8 124 84);
+  --color-verified-ink: rgb(18 161 80);
+  --color-pin: oklch(0.85 0.17 92);
+  /* semantic extras (dark values here, light values under [data-theme="light"]) */
+  --color-hover: oklch(0.3 0 0);
+  --color-dock: oklch(0.23 0 0 / 0.82);
+  --color-dock-pill: oklch(0.33 0 0);
+  --color-good: oklch(0.86 0.1 155);
+  --color-good-soft: oklch(0.75 0.06 155);
+  --color-good-bg: oklch(0.3 0.06 155 / 0.45);
+  --color-good-line: oklch(0.45 0.08 155 / 0.45);
+  --color-logo-face: #f4f1ea;
+  --color-logo-needle: #141414;
+
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Newsreader, Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-rise: rise 0.45s var(--ease-out) both;
+  --animate-fade: fade 0.3s var(--ease-out) both;
+  --animate-sheet: sheet 0.5s var(--ease-out) both;
+  --animate-sheet-up: sheetUp 0.45s var(--ease-out) both;
+  --animate-pop: pop 0.25s var(--ease-out) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes sheet { from { opacity: 0; transform: translateX(-24px) scale(0.98); } }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+  @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+}
+
+:root {
+  --panel: 100vw;
+  color-scheme: dark;
+}
+/* Light theme: same token names, light values. The theme is set on <html data-theme> by the
+   inline script in app/layout.tsx before first paint (system preference unless the user chose). */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: oklch(0.985 0 0);
+  --color-surface: oklch(1 0 0);
+  --color-card: oklch(0.955 0 0);
+  --color-raised: oklch(1 0 0);
+  --color-line: oklch(0.91 0 0);
+  --color-line-strong: oklch(0.8 0 0);
+  --color-ink: oklch(0.2 0 0);
+  --color-ink-2: oklch(0.28 0 0);
+  --color-soft: oklch(0.43 0 0);
+  --color-muted: oklch(0.56 0 0);
+  --color-hover: oklch(0.92 0 0);
+  --color-dock: oklch(1 0 0 / 0.86);
+  --color-dock-pill: oklch(0.93 0 0);
+  --color-good: oklch(0.48 0.13 155);
+  --color-good-soft: oklch(0.52 0.08 155);
+  --color-good-bg: oklch(0.95 0.04 155 / 0.9);
+  --color-good-line: oklch(0.8 0.08 155 / 0.6);
+  --color-logo-face: #141414;
+  --color-logo-needle: #f4f1ea;
+}
+/* theme switch: cross-fade colours briefly (class added by the toggle only) */
+.theme-fade, .theme-fade * { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important; }
+@media (min-width: 1024px) { :root { --panel: 460px; } }
+@media (min-width: 1280px) { :root { --panel: 560px; } }
+
+html, body { height: 100%; background: var(--color-bg); color: var(--color-ink); }
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+  overflow: hidden;
+}
+.font-serif { letter-spacing: -0.015em; font-variation-settings: "opsz" 36; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 8px; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.thin-scroll { scrollbar-width: thin; scrollbar-color: oklch(0.32 0 0) transparent; }
+
+.shimmer {
+  background: linear-gradient(90deg, oklch(0.24 0 0) 0%, oklch(0.28 0 0) 50%, oklch(0.24 0 0) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* ---------- map ---------- */
+.mapboxgl-ctrl-logo, .maplibregl-ctrl-logo { opacity: 0.7; }
+.mapboxgl-ctrl-attrib, .maplibregl-ctrl-attrib { font-size: 10px; opacity: 0.7; }
+.mapboxgl-canvas:focus, .maplibregl-canvas:focus { outline: none; }
+
+/* markers must stay absolute at 0,0: the engine positions them with transform only.
+   position:relative here would put them in normal flow and offset each pin by the ones before it. */
+.pin { position: absolute; top: 0; left: 0; width: 56px; height: 56px; cursor: pointer; transition: opacity 0.2s; }
+.pin-in { width: 100%; height: 100%; transition: transform 0.25s var(--ease-out); transform-origin: 50% 100%; }
+.pin-box {
+  width: 56px; height: 56px; padding: 3px; border-radius: 17px;
+  background: var(--color-raised);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08), 0 12px 26px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+.pin-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; background: var(--color-card); }
+.pin-label {
+  position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  max-width: 168px; padding: 5px 11px 6px; border-radius: 12px;
+  background: var(--color-raised); color: var(--color-ink);
+  font: 500 12px/15px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1), 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.15s var(--ease-out); pointer-events: none;
+}
+:root[data-theme="light"] .pin-box { box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 10px 22px rgba(0, 0, 0, 0.18); }
+:root[data-theme="light"] .pin-label { box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08), 0 6px 16px rgba(0, 0, 0, 0.14); }
+.pin-label small { display: block; font-size: 11px; font-weight: 400; color: var(--color-soft); overflow: hidden; text-overflow: ellipsis; }
+.pin:hover, .pin.is-hover { z-index: 5; }
+.pin:hover .pin-in, .pin.is-hover .pin-in { transform: scale(1.1); }
+.pin.is-active { z-index: 6; }
+.pin.is-active .pin-in { transform: scale(1.14); }
+.pin.is-active .pin-box { box-shadow: 0 0 0 3px var(--color-pin), 0 12px 26px rgba(0, 0, 0, 0.28); }
+.pin.is-dim { opacity: 0.45; }
+.zoomed-out .pin-label { opacity: 0; }
+.zoomed-out .pin:hover .pin-label, .zoomed-out .pin.is-active .pin-label, .zoomed-out .pin.is-hover .pin-label { opacity: 1; }
+
+.airport {
+  display: flex; align-items: center; gap: 7px; padding: 4px 11px 4px 4px; border-radius: 999px;
+  background: oklch(0.17 0 0); color: #fff; font: 600 12px/1 var(--font-sans);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.airport img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.airport span { color: oklch(0.7 0 0); font-weight: 400; }
+
+/* map weather (components/map/Atmosphere.tsx) */
+.cloud-drift {
+  background:
+    radial-gradient(28% 22% at 20% 30%, rgba(40,48,66,0.22), transparent 70%),
+    radial-gradient(22% 18% at 62% 18%, rgba(40,48,66,0.18), transparent 70%),
+    radial-gradient(30% 24% at 78% 62%, rgba(40,48,66,0.2), transparent 70%),
+    radial-gradient(24% 20% at 35% 78%, rgba(40,48,66,0.16), transparent 70%);
+  filter: blur(18px);
+  animation: cloud-drift 90s linear infinite;
+  will-change: transform;
+}
+.cloud-drift-2 { animation-duration: 140s; animation-delay: -60s; opacity: 0.7; transform: scale(1.3); }
+@keyframes cloud-drift { from { transform: translate3d(-12%, -4%, 0); } to { transform: translate3d(12%, 4%, 0); } }
+.lightning { opacity: 0; animation: lightning 9s linear infinite; mix-blend-mode: screen; }
+@keyframes lightning {
+  0%, 61%, 63.5%, 66%, 100% { opacity: 0; }
+  62% { opacity: 0.55; } 64.5% { opacity: 0.35; } 65% { opacity: 0.12; }
+}
+
+/* directions ride (components/map/Journey.tsx) */
+.is-riding .pin:not(.is-active) { filter: saturate(0.35) opacity(0.45); }
+.you-dot { position: absolute; top: 0; left: 0; display: grid; place-items: center; }
+.you-dot span { width: 16px; height: 16px; border-radius: 50%; background: #2f7bff; box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(0, 0, 0, 0.3); position: relative; }
+.you-dot span::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%; background: rgba(47, 123, 255, 0.45);
+  animation: you-pulse 2s ease-out infinite; z-index: -1;
+}
+.you-dot b {
+  position: absolute; top: 24px; white-space: nowrap; padding: 4px 9px; border-radius: 999px;
+  font: 600 11.5px/1 var(--font-sans); color: #1b1d24; background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+@keyframes you-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+.ride-pop { animation: ride-pop 0.55s var(--ease-spring) both, ride-bob 5s ease-in-out infinite; }
+@keyframes ride-pop { from { opacity: 0; transform: translateX(-18px) scale(0.94); } }
+@keyframes ride-bob { 50% { translate: 0 -3px; } }
+
+/* account memoji in the top bar: a gentle idle bob, and a little nod-and-tilt on hover */
+.avatar-head { transform-origin: 50% 90%; animation: avatar-bob 3.2s ease-in-out infinite; }
+.avatar:hover .avatar-head { animation: avatar-nod 0.9s var(--ease-out) both; }
+@keyframes avatar-bob { 50% { transform: translateY(1px) rotate(-3deg); } }
+@keyframes avatar-nod {
+  0% { transform: translateY(2px) rotate(0); }
+  30% { transform: translateY(0) rotate(-10deg) scale(1.08); }
+  60% { transform: translateY(1px) rotate(7deg) scale(1.08); }
+  100% { transform: translateY(1px) rotate(0) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightning, .cloud-drift, .avatar-head { animation: none !important; }
+  .lightning { display: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* cluster bubble: a stacked photo pin with a count */
+.cluster .pin-box { position: relative; }
+.cluster .pin-in::before {
+  content: ""; position: absolute; inset: 0; border-radius: 17px; background: var(--color-raised);
+  transform: translate(5px, -5px) rotate(6deg); box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+.cluster .pin-box { position: relative; z-index: 1; }
+.cluster-count {
+  position: absolute; z-index: 2; top: -8px; right: -10px; min-width: 24px; height: 24px; padding: 0 7px;
+  display: grid; place-items: center; border-radius: 999px;
+  background: var(--color-ink); color: var(--color-bg); font: 600 12px/1 var(--font-sans);
+  box-shadow: 0 0 0 2px var(--color-raised), 0 4px 12px rgba(0,0,0,0.3);
+}
+/* make sure the GL container always fills its box (their CSS sets position:relative) */
+.mapboxgl-map, .maplibregl-map { position: absolute !important; inset: 0; }
