@@ -3,4 +3,4 @@
 :HL["/wander-ui/_next/static/chunks/3fl5arybb7_3h.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"jdsVMsTmFurf57jMo_mia","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"24_TgZBd_DjsiV54JJ_DJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
